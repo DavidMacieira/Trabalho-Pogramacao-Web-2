@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1>Unidades Curriculares</h1>
+  <a href="/gestor/ucs/nova" class="btn btn-primary">➕ Nova UC</a>
+</div>
+<table class="table">
+  <thead><tr><th>Nome</th><th>Código</th><th>Créditos</th><th>Estado</th><th>Ações</th></tr></thead>
+  <tbody>
+    <% ucs.forEach(u => { %>
+      <tr>
+        <td><%= u.nome %></td>
+        <td><code><%= u.codigo %></code></td>
+        <td><%= u.creditos %></td>
+        <td><span class="badge <%= u.ativa ? 'badge-aprovada' : 'badge-rejeitada' %>"><%= u.ativa ? 'Ativa' : 'Inativa' %></span></td>
+        <td><a href="/gestor/ucs/<%= u._id %>/editar" class="btn btn-sm btn-outline">Editar</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

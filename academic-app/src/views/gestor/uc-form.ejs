@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<h1><%= uc ? 'Editar UC' : 'Nova Unidade Curricular' %></h1>
+<form method="POST" action="<%= uc ? `/gestor/ucs/${uc._id}` : '/gestor/ucs/nova' %>" class="form-card">
+  <% if (uc) { %><input type="hidden" name="_method" value="PUT"><% } %>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Nome *</label>
+      <input type="text" name="nome" required value="<%= uc ? uc.nome : '' %>">
+    </div>
+    <div class="form-group">
+      <label>Código *</label>
+      <input type="text" name="codigo" required value="<%= uc ? uc.codigo : '' %>" placeholder="ex: PROG1">
+    </div>
+    <div class="form-group">
+      <label>Créditos ECTS *</label>
+      <input type="number" name="creditos" required min="1" value="<%= uc ? uc.creditos : 6 %>">
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Descrição</label>
+    <textarea name="descricao" rows="3"><%= uc ? uc.descricao : '' %></textarea>
+  </div>
+  <% if (uc) { %>
+  <div class="form-group">
+    <label class="toggle"><input type="checkbox" name="ativa" <%= uc.ativa ? 'checked' : '' %>> Ativa</label>
+  </div>
+  <% } %>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">💾 Guardar</button>
+    <a href="/gestor/ucs" class="btn btn-outline">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

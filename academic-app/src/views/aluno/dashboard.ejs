@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+<h1>Painel do Aluno</h1>
+<div class="cards-grid">
+  <div class="card">
+    <h3>📋 Ficha de Aluno</h3>
+    <% if (!ficha) { %>
+      <p>Ainda não preencheu a sua ficha.</p>
+      <a href="/aluno/ficha" class="btn btn-primary">Criar Ficha</a>
+    <% } else { %>
+      <p>Estado: <span class="badge badge-<%= ficha.estado %>"><%= ficha.estado %></span></p>
+      <% if (ficha.observacoes) { %><p class="obs"><strong>Observações:</strong> <%= ficha.observacoes %></p><% } %>
+      <a href="/aluno/ficha" class="btn btn-outline">Ver / Editar</a>
+      <% if (ficha.estado === 'rascunho' || ficha.estado === 'rejeitada') { %>
+        <form method="POST" action="/aluno/ficha/submeter" style="display:inline">
+          <button class="btn btn-primary">Submeter</button>
+        </form>
+      <% } %>
+    <% } %>
+  </div>
+  <div class="card">
+    <h3>🎓 Matrículas</h3>
+    <% if (matriculas.length === 0) { %>
+      <p>Nenhum pedido de matrícula.</p>
+    <% } else { %>
+      <ul class="list-simple">
+        <% matriculas.forEach(m => { %>
+          <li><strong><%= m.curso.nome %></strong> (<%= m.anoLetivo %>) — <span class="badge badge-<%= m.estado %>"><%= m.estado %></span></li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <a href="/aluno/matriculas" class="btn btn-outline">Gerir Matrículas</a>
+  </div>
+</div>
+<%- include('../partials/footer') %>

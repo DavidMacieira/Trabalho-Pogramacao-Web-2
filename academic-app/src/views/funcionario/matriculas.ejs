@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+<h1>Gestão de Matrículas</h1>
+<div class="filter-bar">
+  <a href="/funcionario/matriculas" class="btn btn-sm <%= filtroAtual==='todos' ? 'btn-primary' : 'btn-outline' %>">Todos</a>
+  <a href="/funcionario/matriculas?estado=pendente" class="btn btn-sm <%= filtroAtual==='pendente' ? 'btn-primary' : 'btn-outline' %>">Pendentes</a>
+  <a href="/funcionario/matriculas?estado=aprovada" class="btn btn-sm <%= filtroAtual==='aprovada' ? 'btn-primary' : 'btn-outline' %>">Aprovadas</a>
+  <a href="/funcionario/matriculas?estado=rejeitada" class="btn btn-sm <%= filtroAtual==='rejeitada' ? 'btn-primary' : 'btn-outline' %>">Rejeitadas</a>
+</div>
+
+<table class="table">
+  <thead><tr><th>Aluno</th><th>Curso</th><th>Ano Letivo</th><th>Estado</th><th>Decisão</th><th>Ações</th></tr></thead>
+  <tbody>
+    <% if (matriculas.length === 0) { %>
+      <tr><td colspan="6" class="text-center">Nenhum pedido encontrado.</td></tr>
+    <% } %>
+    <% matriculas.forEach(m => { %>
+      <tr>
+        <td><%= m.aluno.nome %><br><small><%= m.aluno.email %></small></td>
+        <td><%= m.curso.nome %> (<%= m.curso.codigo %>)</td>
+        <td><%= m.anoLetivo %></td>
+        <td><span class="badge badge-<%= m.estado %>"><%= m.estado %></span></td>
+        <td>
+          <% if (m.aprovadoPor) { %>
+            <%= m.aprovadoPor.nome %><br>
+            <small><%= m.dataDecisao ? m.dataDecisao.toLocaleDateString('pt-PT') : '' %></small>
+          <% } else { %>-<% } %>
+        </td>
+        <td>
+          <% if (m.estado === 'pendente') { %>
+            <button class="btn btn-sm btn-primary" onclick="abrirModal('<%= m._id %>')">Decidir</button>
+          <% } else { %>
+            <small><%= m.observacoes || '-' %></small>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<!-- Modal decisão -->
+<div id="modal" class="modal" style="display:none">
+  <div class="modal-content">
+    <h3>Decisão sobre Matrícula</h3>
+    <form method="POST" id="modal-form">
+      <input type="hidden" name="_method" value="POST">
+      <div class="form-group">
+        <label>Observações</label>
+        <textarea name="observacoes" rows="3" placeholder="Justificação (opcional)"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" name="decisao" value="aprovar" class="btn btn-success">✅ Aprovar</button>
+        <button type="submit" name="decisao" value="rejeitar" class="btn btn-danger">❌ Rejeitar</button>
+        <button type="button" onclick="fecharModal()" class="btn btn-outline">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+function abrirModal(id) {
+  document.getElementById('modal-form').action = `/funcionario/matriculas/${id}/decidir`;
+  document.getElementById('modal').style.display = 'flex';
+}
+function fecharModal() { document.getElementById('modal').style.display = 'none'; }
+</script>
+<%- include('../partials/footer') %>

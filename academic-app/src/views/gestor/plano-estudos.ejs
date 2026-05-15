@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+<h1>Plano de Estudos</h1>
+<div class="form-card" style="margin-bottom:1.5rem">
+  <form method="GET" action="/gestor/plano-estudos" class="form-inline">
+    <div class="form-group">
+      <label>Selecionar Curso</label>
+      <select name="cursoId" onchange="this.form.submit()">
+        <option value="">-- Escolha um curso --</option>
+        <% cursos.forEach(c => { %>
+          <option value="<%= c._id %>" <%= cursoId === c._id.toString() ? 'selected' : '' %>><%= c.nome %></option>
+        <% }) %>
+      </select>
+    </div>
+  </form>
+</div>
+
+<% if (cursoSelecionado) { %>
+  <div class="page-header">
+    <h2>Curso: <%= cursoSelecionado.nome %></h2>
+  </div>
+
+  <form method="POST" action="/gestor/plano-estudos" class="form-card" style="margin-bottom:1.5rem">
+    <h3>Adicionar UC ao Plano</h3>
+    <input type="hidden" name="curso" value="<%= cursoSelecionado._id %>">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Unidade Curricular *</label>
+        <select name="uc" required>
+          <option value="">-- Selecionar --</option>
+          <% ucs.forEach(u => { %>
+            <option value="<%= u._id %>"><%= u.nome %> (<%= u.codigo %>)</option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ano *</label>
+        <input type="number" name="ano" required min="1" max="<%= cursoSelecionado.duracao %>" value="1">
+      </div>
+      <div class="form-group">
+        <label>Semestre *</label>
+        <select name="semestre" required>
+          <option value="1">1.º Semestre</option>
+          <option value="2">2.º Semestre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Obrigatória</label>
+        <label class="toggle"><input type="checkbox" name="obrigatoria" checked> Sim</label>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">➕ Adicionar</button>
+  </form>
+
+  <h3>UCs no Plano</h3>
+  <table class="table">
+    <thead><tr><th>UC</th><th>Código</th><th>Créditos</th><th>Ano</th><th>Semestre</th><th>Tipo</th><th>Ações</th></tr></thead>
+    <tbody>
+      <% if (plano.length === 0) { %>
+        <tr><td colspan="7" class="text-center">Nenhuma UC no plano.</td></tr>
+      <% } %>
+      <% plano.forEach(p => { %>
+        <tr>
+          <td><%= p.uc.nome %></td>
+          <td><code><%= p.uc.codigo %></code></td>
+          <td><%= p.uc.creditos %></td>
+          <td><%= p.ano %>º</td>
+          <td><%= p.semestre %>º</td>
+          <td><%= p.obrigatoria ? 'Obrigatória' : 'Optativa' %></td>
+          <td>
+            <form method="POST" action="/gestor/plano-estudos/<%= p._id %>">
+              <input type="hidden" name="_method" value="DELETE">
+              <button class="btn btn-sm btn-danger" onclick="return confirm('Remover UC do plano?')">Remover</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/footer') %>

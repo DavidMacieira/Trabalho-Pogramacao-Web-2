@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1>Gestão de Cursos</h1>
+  <a href="/gestor/cursos/novo" class="btn btn-primary">➕ Novo Curso</a>
+</div>
+<table class="table">
+  <thead><tr><th>Nome</th><th>Código</th><th>Duração</th><th>Estado</th><th>Ações</th></tr></thead>
+  <tbody>
+    <% cursos.forEach(c => { %>
+      <tr>
+        <td><%= c.nome %></td>
+        <td><code><%= c.codigo %></code></td>
+        <td><%= c.duracao %> ano(s)</td>
+        <td><span class="badge <%= c.ativo ? 'badge-aprovada' : 'badge-rejeitada' %>"><%= c.ativo ? 'Ativo' : 'Inativo' %></span></td>
+        <td>
+          <a href="/gestor/cursos/<%= c._id %>/editar" class="btn btn-sm btn-outline">Editar</a>
+          <form method="POST" action="/gestor/cursos/<%= c._id %>/toggle" style="display:inline">
+            <button class="btn btn-sm <%= c.ativo ? 'btn-danger' : 'btn-success' %>"><%= c.ativo ? 'Desativar' : 'Ativar' %></button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

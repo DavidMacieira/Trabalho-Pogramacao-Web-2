@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<h1><%= curso ? 'Editar Curso' : 'Novo Curso' %></h1>
+<form method="POST" action="<%= curso ? `/gestor/cursos/${curso._id}?_method=PUT` : '/gestor/cursos/novo' %>" class="form-card">
+  <% if (curso) { %><input type="hidden" name="_method" value="PUT"><% } %>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Nome do Curso *</label>
+      <input type="text" name="nome" required value="<%= curso ? curso.nome : '' %>">
+    </div>
+    <div class="form-group">
+      <label>Código *</label>
+      <input type="text" name="codigo" required value="<%= curso ? curso.codigo : '' %>" placeholder="ex: LEI">
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Descrição</label>
+    <textarea name="descricao" rows="3"><%= curso ? curso.descricao : '' %></textarea>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Duração (anos) *</label>
+      <input type="number" name="duracao" required min="1" max="6" value="<%= curso ? curso.duracao : 3 %>">
+    </div>
+    <% if (curso) { %>
+    <div class="form-group">
+      <label>Estado</label>
+      <label class="toggle">
+        <input type="checkbox" name="ativo" <%= curso.ativo ? 'checked' : '' %>> Ativo
+      </label>
+    </div>
+    <% } %>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">💾 Guardar</button>
+    <a href="/gestor/cursos" class="btn btn-outline">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

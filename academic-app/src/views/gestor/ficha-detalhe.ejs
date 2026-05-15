@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1>Ficha de Aluno</h1>
+  <a href="/gestor/fichas" class="btn btn-outline">← Voltar</a>
+</div>
+<div class="form-card">
+  <div class="info-grid">
+    <div><strong>Nome:</strong> <%= ficha.nomeCompleto %></div>
+    <div><strong>Estado:</strong> <span class="badge badge-<%= ficha.estado %>"><%= ficha.estado %></span></div>
+    <div><strong>Aluno:</strong> <%= ficha.aluno.nome %> (<%= ficha.aluno.email %>)</div>
+    <div><strong>Curso:</strong> <%= ficha.curso ? ficha.curso.nome : '-' %></div>
+    <div><strong>Data Nascimento:</strong> <%= ficha.dataNascimento ? ficha.dataNascimento.toLocaleDateString('pt-PT') : '-' %></div>
+    <div><strong>BI/CC:</strong> <%= ficha.bi_cc %></div>
+    <div><strong>Nacionalidade:</strong> <%= ficha.nacionalidade %></div>
+    <div><strong>Telefone:</strong> <%= ficha.telefone %></div>
+    <div><strong>Morada:</strong> <%= ficha.morada %>, <%= ficha.codigoPostal %></div>
+    <% if (ficha.nif) { %><div><strong>NIF:</strong> <%= ficha.nif %></div><% } %>
+  </div>
+  <% if (ficha.fotografia) { %>
+    <div style="margin-top:1rem"><img src="/uploads/<%= ficha.fotografia %>" class="foto-preview-lg"></div>
+  <% } %>
+  <% if (ficha.validadoPor) { %>
+    <div class="alert alert-info" style="margin-top:1rem">
+      <strong>Validado por:</strong> <%= ficha.validadoPor.nome %> em <%= ficha.dataValidacao ? ficha.dataValidacao.toLocaleDateString('pt-PT') : '-' %>
+      <% if (ficha.observacoes) { %><br><strong>Observações:</strong> <%= ficha.observacoes %><% } %>
+    </div>
+  <% } %>
+</div>
+
+<% if (ficha.estado === 'submetida') { %>
+<div class="form-card" style="margin-top:1.5rem">
+  <h3>Decisão</h3>
+  <form method="POST" action="/gestor/fichas/<%= ficha._id %>/decidir">
+    <div class="form-group">
+      <label>Observações / Justificação</label>
+      <textarea name="observacoes" rows="3" placeholder="Observações (opcional)"></textarea>
+    </div>
+    <div class="form-actions">
+      <button type="submit" name="decisao" value="aprovar" class="btn btn-success">✅ Aprovar Ficha</button>
+      <button type="submit" name="decisao" value="rejeitar" class="btn btn-danger">❌ Rejeitar Ficha</button>
+    </div>
+  </form>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

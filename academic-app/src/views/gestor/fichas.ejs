@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<h1>Fichas de Aluno</h1>
+<div class="filter-bar">
+  <a href="/gestor/fichas" class="btn btn-sm <%= filtroAtual==='todos' ? 'btn-primary' : 'btn-outline' %>">Todos</a>
+  <a href="/gestor/fichas?estado=submetida" class="btn btn-sm <%= filtroAtual==='submetida' ? 'btn-primary' : 'btn-outline' %>">Submetidas</a>
+  <a href="/gestor/fichas?estado=aprovada" class="btn btn-sm <%= filtroAtual==='aprovada' ? 'btn-primary' : 'btn-outline' %>">Aprovadas</a>
+  <a href="/gestor/fichas?estado=rejeitada" class="btn btn-sm <%= filtroAtual==='rejeitada' ? 'btn-primary' : 'btn-outline' %>">Rejeitadas</a>
+</div>
+<table class="table">
+  <thead><tr><th>Aluno</th><th>Curso</th><th>Estado</th><th>Última atualização</th><th>Ações</th></tr></thead>
+  <tbody>
+    <% if (fichas.length === 0) { %><tr><td colspan="5" class="text-center">Nenhuma ficha encontrada.</td></tr><% } %>
+    <% fichas.forEach(f => { %>
+      <tr>
+        <td><%= f.aluno.nome %><br><small><%= f.aluno.email %></small></td>
+        <td><%= f.curso ? f.curso.nome : '-' %></td>
+        <td><span class="badge badge-<%= f.estado %>"><%= f.estado %></span></td>
+        <td><%= f.updatedAt.toLocaleDateString('pt-PT') %></td>
+        <td><a href="/gestor/fichas/<%= f._id %>" class="btn btn-sm btn-outline">Ver</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

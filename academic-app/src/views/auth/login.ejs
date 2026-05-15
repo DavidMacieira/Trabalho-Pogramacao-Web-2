@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<div class="auth-box">
+  <h2>Login</h2>
+  <form method="POST" action="/login">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="email@exemplo.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" required placeholder="••••••••">
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+  </form>
+  <p class="auth-link">Não tem conta? <a href="/registo">Registar</a></p>
+</div>
+<%- include('../partials/footer') %>

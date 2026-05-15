@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+<h1>As Minhas Matrículas</h1>
+
+<% if (!ficha || ficha.estado !== 'aprovada') { %>
+  <div class="alert alert-info">⚠️ Para submeter um pedido de matrícula, a sua <strong>ficha de aluno</strong> deve estar <strong>aprovada</strong>.</div>
+<% } else { %>
+<div class="card" style="margin-bottom:2rem">
+  <h3>Novo Pedido de Matrícula</h3>
+  <form method="POST" action="/aluno/matriculas" class="form-inline">
+    <div class="form-group">
+      <label>Curso</label>
+      <select name="curso" required>
+        <option value="">-- Selecionar --</option>
+        <% cursos.forEach(c => { %>
+          <option value="<%= c._id %>"><%= c.nome %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Ano Letivo</label>
+      <input type="text" name="anoLetivo" required placeholder="ex: 2024/2025">
+    </div>
+    <div class="form-group">
+      <label>Motivo (opcional)</label>
+      <input type="text" name="motivoPedido" placeholder="Motivo do pedido">
+    </div>
+    <button type="submit" class="btn btn-primary">Submeter Pedido</button>
+  </form>
+</div>
+<% } %>
+
+<h3>Histórico de Pedidos</h3>
+<% if (matriculas.length === 0) { %>
+  <p>Nenhum pedido encontrado.</p>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>Curso</th><th>Ano Letivo</th><th>Estado</th><th>Data</th><th>Observações</th><th>Certificado</th></tr></thead>
+    <tbody>
+      <% matriculas.forEach(m => { %>
+        <tr>
+          <td><%= m.curso.nome %></td>
+          <td><%= m.anoLetivo %></td>
+          <td><span class="badge badge-<%= m.estado %>"><%= m.estado %></span></td>
+          <td><%= m.createdAt.toLocaleDateString('pt-PT') %></td>
+          <td><%= m.observacoes || '-' %></td>
+          <td>
+  <% if (m.estado === 'aprovada') { %>
+    <a href="/aluno/matriculas/<%= m._id %>/certificado" class="btn btn-sm btn-primary" target="_blank">
+      📄 PDF
+    </a>
+  <% } else { %>
+    —
+  <% } %>
+</td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/footer') %>

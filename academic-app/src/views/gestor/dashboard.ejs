@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<h1>Painel do Gestor Pedagógico</h1>
+<div class="cards-grid">
+  <div class="card card-stat">
+    <div class="stat-number"><%= totalCursos %></div>
+    <div class="stat-label">Cursos Ativos</div>
+    <a href="/gestor/cursos" class="btn btn-outline btn-sm">Gerir</a>
+  </div>
+  <div class="card card-stat">
+    <div class="stat-number"><%= totalUCs %></div>
+    <div class="stat-label">Unidades Curriculares</div>
+    <a href="/gestor/ucs" class="btn btn-outline btn-sm">Gerir</a>
+  </div>
+  <div class="card card-stat">
+    <div class="stat-number"><%= fichasPendentes %></div>
+    <div class="stat-label">Fichas para Validar</div>
+    <a href="/gestor/fichas?estado=submetida" class="btn btn-primary btn-sm">Ver</a>
+  </div>
+</div>
+<div class="quick-actions">
+  <h3>Ações Rápidas</h3>
+  <a href="/gestor/cursos/novo" class="btn btn-primary">➕ Novo Curso</a>
+  <a href="/gestor/ucs/nova" class="btn btn-primary">➕ Nova UC</a>
+  <a href="/gestor/plano-estudos" class="btn btn-outline">📚 Plano de Estudos</a>
+  <a href="/gestor/fichas" class="btn btn-outline">📋 Fichas de Aluno</a>
+</div>
+<%- include('../partials/footer') %>

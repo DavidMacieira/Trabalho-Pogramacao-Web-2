@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<div class="page-header">
+  <h1>Pautas de Avaliação</h1>
+  <a href="/funcionario/pautas/nova" class="btn btn-primary">➕ Nova Pauta</a>
+</div>
+<table class="table">
+  <thead><tr><th>UC</th><th>Curso</th><th>Ano Letivo</th><th>Época</th><th>Alunos</th><th>Criada por</th><th>Ações</th></tr></thead>
+  <tbody>
+    <% if (pautas.length === 0) { %>
+      <tr><td colspan="7" class="text-center">Nenhuma pauta criada.</td></tr>
+    <% } %>
+    <% pautas.forEach(p => { %>
+      <tr>
+        <td><%= p.uc.nome %> (<%= p.uc.codigo %>)</td>
+        <td><%= p.curso.nome %></td>
+        <td><%= p.anoLetivo %></td>
+        <td><span class="badge badge-epoca"><%= p.epoca %></span></td>
+        <td><%= p.notas.length %></td>
+        <td><%= p.criadaPor.nome %></td>
+        <td><a href="/funcionario/pautas/<%= p._id %>" class="btn btn-sm btn-outline">Ver / Notas</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

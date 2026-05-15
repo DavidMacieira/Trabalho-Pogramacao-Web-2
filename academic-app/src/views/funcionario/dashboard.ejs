@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h1>Painel do Funcionário</h1>
+<div class="cards-grid">
+  <div class="card card-stat">
+    <div class="stat-number"><%= totalPendentes %></div>
+    <div class="stat-label">Matrículas Pendentes</div>
+    <a href="/funcionario/matriculas?estado=pendente" class="btn btn-primary btn-sm">Ver Pendentes</a>
+  </div>
+  <div class="card card-stat">
+    <div class="stat-number"><%= totalPautas %></div>
+    <div class="stat-label">Pautas Criadas</div>
+    <a href="/funcionario/pautas" class="btn btn-outline btn-sm">Ver Pautas</a>
+  </div>
+</div>
+<div class="quick-actions">
+  <h3>Ações Rápidas</h3>
+  <a href="/funcionario/matriculas" class="btn btn-outline">📋 Gerir Matrículas</a>
+  <a href="/funcionario/pautas/nova" class="btn btn-primary">➕ Nova Pauta</a>
+</div>
+<%- include('../partials/footer') %>

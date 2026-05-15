@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<h1>Nova Pauta de Avaliação</h1>
+<form method="POST" action="/funcionario/pautas/nova" class="form-card">
+  <div class="form-row">
+    <div class="form-group">
+      <label>Unidade Curricular *</label>
+      <select name="uc" required>
+        <option value="">-- Selecionar UC --</option>
+        <% ucs.forEach(u => { %>
+          <option value="<%= u._id %>"><%= u.nome %> (<%= u.codigo %>)</option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Curso *</label>
+      <select name="curso" required>
+        <option value="">-- Selecionar Curso --</option>
+        <% cursos.forEach(c => { %>
+          <option value="<%= c._id %>"><%= c.nome %></option>
+        <% }) %>
+      </select>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Ano Letivo *</label>
+      <input type="text" name="anoLetivo" required placeholder="ex: 2024/2025">
+    </div>
+    <div class="form-group">
+      <label>Época *</label>
+      <select name="epoca" required>
+        <option value="Normal">Normal</option>
+        <option value="Recurso">Recurso</option>
+        <option value="Especial">Especial</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Criar Pauta</button>
+    <a href="/funcionario/pautas" class="btn btn-outline">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>
