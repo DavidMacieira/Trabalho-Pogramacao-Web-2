@@ -139,7 +139,7 @@ exports.getCertificado = async (req, res) => {
     .text('INSTITUTO ACADÉMICO', { align: 'center', characterSpacing: 4 });
 
   doc.fontSize(26).fillColor('#0a2342').font('Helvetica-Bold')
-    .text('Academia', { align: 'center' });
+    .text('IPCA', { align: 'center' });
 
   // Linha dourada
   doc.moveTo(80, doc.y + 8).lineTo(W - 80, doc.y + 8)
@@ -220,7 +220,7 @@ exports.getCertificado = async (req, res) => {
   doc.fontSize(10).fillColor('#0a2342').font('Helvetica-Bold')
     .text('Serviços Académicos', { align: 'center' });
   doc.fontSize(9).fillColor('#6b6b80').font('Helvetica')
-    .text('Academia', { align: 'center' });
+    .text('IPCA', { align: 'center' });
 
   doc.moveDown(2);
 
